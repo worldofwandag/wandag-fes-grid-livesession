@@ -1,0 +1,246 @@
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto", sans-serif;
+}
+
+body {
+    background-color: rgb(36, 36, 36);
+}
+
+
+/* street fighter */
+
+.grid {
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 200px 200px 200px;
+    grid-auto-rows: 200px; 
+    gap: 1em;
+    justify-content: center;
+    align-content: center
+}
+
+.item {   
+    padding: 1em;
+    background-color: darkslateblue;
+    color: white;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    border: 1px solid black;
+}
+
+
+/* japanese food */
+
+.food__grid {
+    padding: 1em;
+    margin-bottom: 6em;
+    justify-content: center;;
+    height: 120vh;
+    display: grid;
+    grid-auto-columns: 200px;
+    grid-auto-rows: 200px; 
+    gap: 1em;
+    grid-template-areas:
+        "sushi ramen ramen poke"
+        "sushi mochi boba boba";
+}
+
+.food__grid .item{
+    border: 0;
+    box-shadow: 1px 1px 4px black;
+    background-color: rgb(1, 253, 232);
+    text-shadow: 1px 1px 2px black;
+    font-size: 2rem;
+    align-content: center;
+
+}
+
+
+@media(max-width: 56em) {
+    .food__grid{
+        grid-template-areas:
+        "sushi sushi ramen"
+        "sushi sushi poke"
+        "mochi boba boba"
+    }
+}
+
+@media(max-width: 42em) {
+    .food__grid{
+        grid-template-areas:
+        "sushi ramen"
+        "poke ramen"
+        "poke mochi"
+        "boba mochi"
+    }
+}
+
+@media(max-width: 457px) {
+    .food__grid{
+        grid-template-areas:
+        "sushi"
+        "ramen"
+        "poke"
+        "mochi"
+        "boba"
+    }
+}
+
+
+/* overlays stacking */
+
+.stack__grid {
+    
+    background: gray;
+    height: 550px;
+    width: 100%;
+    max-width: 550px;
+    display: grid;
+    margin: 0 auto;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 1fr 1fr 1fr;
+    color: white;
+}
+
+.child--1{
+    padding: 1em;
+    text-align: center;
+    background-color: aqua;
+    font-size: 1.5rem;
+    grid-column: 1/3;
+    grid-row: 1/2;
+}
+.child--2{
+    padding: 1em;
+    text-align: center;
+    background-color: palevioletred;
+    font-size: 1.5rem;
+    grid-column: 2/4;
+    grid-row: 1/2;
+    /* opacity: 0.5; */
+
+}
+
+
+/* grid stacking with card */
+
+.card__wrapper {
+    margin: 0 auto;
+    align-content: center;
+    color: white;
+    border-radius: 1em;
+    width: 40em;
+    height: 100vh;
+    display: grid;
+    place-items: end;
+    grid-template-areas: 'stack'
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 1em;
+    /* grid-column: 1 / 2;
+    grid-row: 1 / 2; */
+    grid-area: stack;
+}
+
+.text__container {
+    padding: 20px;
+    text-align: center;
+    height: max-content;
+    background: rgba(0, 0, 0, 0.598);
+    /* grid-column: 1 / 2;
+    grid-row: 1 / 2; */
+    grid-area: stack;
+}
+
+
+/* shoes */
+
+.ecomm__site {
+    height: clamp(100%, 120vh, 300vh);
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 70px 1fr;
+    color: black;
+    background-color: #ffffff;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 2rem;
+    text-shadow: 2px 2px 4px rgba(41, 41, 41, 0.565);
+}
+
+.links__container {
+    max-width: 400px;
+    width: 30%;
+    margin-right: 50px;
+}
+
+.links__list {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    list-style-type: none;
+}
+
+.link {
+    margin-left: 20px;
+}
+
+.shop {
+    width: 100%;
+    margin: 0 auto;
+    background-color: #f5f5f5;
+
+}
+
+.products__container{
+    margin: 1em auto;
+    padding: 1em;
+    display: grid;
+    /* grid-template-columns: repeat(3, 300px); */
+    /* grid-template-columns: repeat(auto-fit, 300px); */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    justify-content: center;
+    gap: 1.5em;
+}
+
+.product {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    border-radius: 1em;
+}
+
+.product img{
+    object-fit:contain;
+    padding: 30px;
+    background-color: white;
+
+}
+
+.product p{
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.product span{
+    font-size: 0.75rem;
+}
